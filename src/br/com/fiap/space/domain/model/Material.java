@@ -5,7 +5,11 @@ public class Material {
     private String nome;
     private Double quantidade;
 
-    public Material(String nome, Double quantidade) {
+    public Material(String nome) {
+        this.nome = nome;
+        this.quantidade = 0.0;
+    }
+    public Material(String nome,Double quantidade) {
         this.nome = nome;
         this.quantidade = quantidade;
     }
@@ -22,5 +26,9 @@ public class Material {
     }
     public void retirarQuantidade(Double quantidade){
         this.quantidade -= quantidade;
+    }
+
+    public void setQuantidade(Double quantidade) {
+        this.quantidade = quantidade;
     }
 }

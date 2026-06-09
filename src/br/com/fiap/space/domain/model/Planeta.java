@@ -18,9 +18,19 @@ public class Planeta {
         return materiais;
     }
 
-    public void adicionarMaterial(Material material,Sonda sonda) {
+    public void adicionarMaterial(Material material) {
         materiais.add(material);
-        sonda.consumEnergia(50.0);
+
+    }
+    public Material buscarMaterial(String nome) {
+
+        for (Material material : materiais) {
+            if (material.getNome().equalsIgnoreCase(nome)) {
+                return material;
+            }
+        }
+
+        return null;
     }
 
 }

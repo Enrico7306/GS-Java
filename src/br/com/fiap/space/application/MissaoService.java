@@ -2,13 +2,13 @@ package br.com.fiap.space.application;
 import br.com.fiap.space.domain.model.Missao;
 import br.com.fiap.space.domain.repository.MissaoRepository;
 import br.com.fiap.space.infrastructure.MissaoRepositoryMemory;
-import java.util.Scanner;
+
 import java.time.LocalDateTime;
 public class MissaoService {
-    Scanner input = new Scanner(System.in);
+
     private MissaoRepository repository = new MissaoRepositoryMemory();
 
-    public void criarMissao(String nome, String dados, String destino, LocalDateTime horario, LocalDateTime encerramento) {
+    public void criarMissao(String nome, String dados, String destino, LocalDateTime horario) {
         Missao missao = new Missao(nome, dados, destino, horario, null);
         repository.salvar(missao);
     }

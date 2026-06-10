@@ -31,20 +31,47 @@ private List<Material> materiaisEncontrados;
 
         @Override
         public void realizarAcaoLocal() {
+
             materiaisEncontrados = planetaAtual.getMateriais();
-            for(Material material : materiaisEncontrados) {
-            if(material.getQuantidade() == 0) {
-                material.setQuantidade(
-                        ThreadLocalRandom.current()
-                                .nextDouble(100, 1000)
-                );
-                CentroDeComando.getInstancia().adicionarRelatorio(getId() + "No planeta" + planetaAtual.getNome() +
-                        "encontrou" + getMateriaisEncontrados() + material.getQuantidade()
-                        + getEnergia());
-            }
+
+            for (Material material : materiaisEncontrados) {
+
+                if (material.getQuantidade() == 0) {
+
+                    material.setQuantidade(
+                            ThreadLocalRandom.current()
+                                    .nextDouble(100, 1000)
+                    );
+
+                }
             }
 
+            consumEnergia(30.0);
+
+            StringBuilder materiais = new StringBuilder();
+
+            for (Material material : materiaisEncontrados) {
+
+                materiais.append(
+                        material.getNome()
+                                + " (" + material.getQuantidade() + ") "
+                );
+
+            }
+
+            CentroDeComando.getInstancia().adicionarRelatorio(
+                    "Sonda " + getId()
+                            + " explorou o planeta "
+                            + planetaAtual.getNome()
+                            + " e encontrou: "
+                            + materiais
+                            + ". Energia atual: "
+                            + getEnergia()
+            );
         }
+
+
+
         public String getTipo() {
             return "EXPLORADORA";
         }

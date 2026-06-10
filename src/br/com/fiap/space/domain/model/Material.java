@@ -31,4 +31,8 @@ public class Material {
     public void setQuantidade(Double quantidade) {
         this.quantidade = quantidade;
     }
+    @Override
+    public String toString() {
+        return nome + " (" + quantidade + ")";
+    }
 }

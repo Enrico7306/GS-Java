@@ -13,19 +13,20 @@ public class Compartimento {
         this.capacidadeMax = capacidadeMaxima;
     }
     public void adicionarMaterial(Material materialNovo) {
-        for (Material m :materiais) {
-            if(calcularCargaAtual() + materialNovo.getQuantidade() < capacidadeMax){
-                throw new CargaException (" Carga Excedida. ");
-            }
-            if (m.getNome().equalsIgnoreCase(materialNovo.getNome())) {
-                m.enviarQuantidade(materialNovo.getQuantidade());
 
+        if(calcularCargaAtual() + materialNovo.getQuantidade() > capacidadeMax){
+            throw new CargaException("Carga Excedida.");
+        }
+
+        for(Material m : materiais){
+
+            if(m.getNome().equalsIgnoreCase(materialNovo.getNome())){
+                m.enviarQuantidade(materialNovo.getQuantidade());
                 return;
             }
         }
-            materiais.add(materialNovo);
 
-
+        materiais.add(materialNovo);
     }
     public List<Material> getMateriais() {
         return materiais;

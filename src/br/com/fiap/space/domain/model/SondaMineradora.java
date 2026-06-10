@@ -24,16 +24,19 @@ public class SondaMineradora extends Sonda {
         if (materialAtual == null) {
             throw new RuntimeException("Nenhum material definido para mineração.");
         }
-        double quantidadeextraida = 10.0;
+        double quantidadeextraida = 30.0;
         materialAtual.retirarQuantidade(quantidadeextraida);
-
+        consumEnergia(30.0);
     compartimentoCarga.adicionarMaterial(new Material(materialAtual.getNome(),quantidadeextraida));
-    CentroDeComando.getInstancia().adicionarRelatorio(getId()
-            + "Extraiu" + materialAtual.getNome() +
-            "quantidade" + quantidadeextraida +
-            "na cordenada" + getCoordenadaAtual()
-            + getEnergia());
-        consumEnergia(15.0); }
+        CentroDeComando.getInstancia().adicionarRelatorio(
+                "Sonda " + getId()
+                        + " extraiu " + quantidadeextraida
+                        + " de " + materialAtual.getNome()
+                        + " na coordenada " + getCoordenadaAtual()
+                        + ". Energia atual: " + getEnergia()
+        );
+
+    }
     public String getTipo() {
         return "MINERADORA";
     }

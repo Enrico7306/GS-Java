@@ -186,6 +186,7 @@ public class Menu {
                         );
 
                     }
+                    break;
 
                 case 5:
                     System.out.println("ID da sonda:");
